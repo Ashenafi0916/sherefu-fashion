@@ -84,7 +84,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;justify-content:space-bet
 .searchBox{display:flex;gap:10px}.searchBox input{margin:0}
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:#1c1712;color:#fff;padding:14px 22px;border-radius:999px;z-index:99;transition:transform .3s;font-weight:700;max-width:92vw;text-align:center}
 .toast.show{transform:translate(-50%,0)}
-</style></head><body>
+</style><!-- build hanger-all-20270101b --></head><body>
 <header class="hero" id="home"><div class="clouds"></div>
 <div class="topbar"><button id="menuBtn">☰ MENU</button><div class="logo">SHEREFU<small>FASHION</small></div>
 <div class="icons"><button id="langBtn">EN</button><button id="searchBtn" aria-label="Search">🔍</button><button id="bagBtn">BAG (<span id="bagCount">0</span>)</button></div></div>
@@ -150,7 +150,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;justify-content:space-bet
 <a id="tgLink" target="_blank" rel="noopener"><button class="ghost">Telegram ላይ ላክ</button></a></div></div>
 
 <div class="toast" id="toast"></div>
-<script src="products.js?v=model-tabs-20270101"></script>
+<script src="products.js?v=hanger-all-20270101b"></script>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let products=JSON.parse(localStorage.getItem('sf_products_v3')||'null')||window.PRODUCTS;
@@ -179,8 +179,8 @@ function renderRail(){
   el.style.filter=`drop-shadow(0 14px 14px rgba(120,70,40,.25)) brightness(${1-ad*0.07})`;
   el.style.top=(railY-0.045*gw*sc)+'px';
   el.style.transform=`rotateY(${d<0?rot:-rot}deg) scaleX(${sx}) scale(${sc})`;
-  const HANGMT={'burgundy-sweatshirt':'-0.5%','navy-sweatshirt':'-0.5%','cream-knit':'2%','orange-hoodie':'7.5%','olive-hoodie':'7.5%','trench-coat':'15.5%'};
-   el.innerHTML=`<svg class="hanger" viewBox="0 0 200 74" aria-hidden="true"><path d="M100 46 V25 C100 13 108 6 115 9 C122 12 122 21 115 24" fill="none" stroke="#6e7880" stroke-width="4" stroke-linecap="round"/><path d="M100 46 L64 67 M100 46 L136 67" fill="none" stroke="#d3a97c" stroke-width="8" stroke-linecap="round"/><path d="M100 49 L66 69 M100 49 L134 69" fill="none" stroke="#b98a5a" stroke-width="2.4" stroke-linecap="round" opacity=".65"/><path d="M64 67 H136" stroke="#c79c6d" stroke-width="5.5" stroke-linecap="round"/><rect x="95.5" y="41" width="9" height="9" rx="2" fill="#8a949c"/></svg><img src="${p.img}" alt="${p.name}" style="margin-top:${HANGMT[p.id]||'7%'}">`;
+  const HANGMT={'burgundy-sweatshirt':'14%','navy-sweatshirt':'14%','cream-knit':'13%','orange-hoodie':'15%','olive-hoodie':'15%','trench-coat':'11%'};const HANGW={'trench-coat':'68%'};
+   el.innerHTML=`<svg class="hanger" style="width:${HANGW[p.id]||'58%'}" viewBox="0 0 200 74" aria-hidden="true"><path d="M100 46 V25 C100 13 108 6 115 9 C122 12 122 21 115 24" fill="none" stroke="#6e7880" stroke-width="4" stroke-linecap="round"/><path d="M100 46 L64 67 M100 46 L136 67" fill="none" stroke="#d3a97c" stroke-width="8" stroke-linecap="round"/><path d="M100 49 L66 69 M100 49 L134 69" fill="none" stroke="#b98a5a" stroke-width="2.4" stroke-linecap="round" opacity=".65"/><path d="M64 67 H136" stroke="#c79c6d" stroke-width="5.5" stroke-linecap="round"/><rect x="95.5" y="41" width="9" height="9" rx="2" fill="#8a949c"/></svg><img src="${p.img}" alt="${p.name}" style="margin-top:${HANGMT[p.id]||'7%'}">`;
   el.onclick=()=>{if(d===0)openProduct(p);else{center=i;renderRail()}};
   stage.appendChild(el);
  });
@@ -219,8 +219,8 @@ function renderOpts(){
  $$('#pSizes button').forEach(b=>b.onclick=()=>{selSize=b.dataset.s;renderOpts()});}
 const MODEL_FALLBACK={'tee-white':'cream-knit','leather-jacket':'trench-coat','dress-floral':'cream-knit','shirt-linen':'navy-sweatshirt','jeans-slim':'navy-sweatshirt'};
 function renderGallery(){const img=$('#pImg'),model=MODEL_IMG[cur.id]||MODEL_IMG[MODEL_FALLBACK[cur.id]]||MODEL_IMG['burgundy-sweatshirt'];$$('#gTabs button').forEach(b=>b.classList.toggle('on',+b.dataset.g===gView));
- img.className='';img.style.transform='';img.style.transformOrigin='center';
- if(gView===0){img.src=cur.img;$('#gHanger').style.display='block'}
+ img.className='';img.style.transform='';img.style.paddingTop='';img.style.transformOrigin='center';
+ if(gView===0){img.src=cur.img;const HPAD={'burgundy-sweatshirt':'54px','navy-sweatshirt':'54px','cream-knit':'52px','orange-hoodie':'58px','olive-hoodie':'58px','trench-coat':'46px'};img.style.paddingTop=HPAD[cur.id]||'26px';$('#gHanger').style.display=HPAD[cur.id]?'block':'none';$('#gHanger').style.width=cur.id==='trench-coat'?'150px':'122px'}
  else if(gView===1){$('#gHanger').style.display='none';
    if(model){img.src=model;img.className='model'}
    else{img.src=cur.img;img.style.transform='scale(1.8)';img.style.transformOrigin='50% 20%'}}
