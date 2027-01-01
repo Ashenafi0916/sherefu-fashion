@@ -12,7 +12,7 @@ body{background:#fff7ef;color:#1c1712}button{cursor:pointer;border:0}img{display
 .icons{display:flex;gap:14px;align-items:center}
 #bagBtn{background:none;padding:4px 2px}
 .stage{position:relative;height:45svh;min-height:300px;perspective:900px;margin-top:2.5svh}
-.rail{position:absolute;left:0;right:0;top:0;width:100%;height:64px;overflow:visible;pointer-events:none}.rail path{fill:none;stroke:#8a97a3;stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 1px 1px #fff8)}
+.rail{position:absolute;left:0;right:0;top:0;width:100%;height:90px;overflow:visible;pointer-events:none;z-index:1}.rail path,.railFront path{fill:none;stroke:#8a97a3;stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 1px 1px #fff8)}.railFront{position:absolute;left:0;right:0;top:0;width:100%;height:90px;overflow:visible;pointer-events:none;z-index:11}.railFront ellipse{fill:rgba(70,45,30,.38);filter:blur(1.5px)}
 .garment{position:absolute;top:40px;width:min(175px,40vw);transform-origin:top center;transition:transform .9s cubic-bezier(.25,.75,.25,1),opacity .9s;cursor:pointer;filter:drop-shadow(0 18px 18px rgba(120,70,40,.28))}
 .hanger{position:absolute;left:50%;top:-12px;width:84%;transform:translateX(-50%);z-index:0;pointer-events:none;overflow:visible;filter:drop-shadow(0 2px 2px rgba(90,55,25,.35))}
 .garment img{position:relative;z-index:1;width:100%;height:min(255px,29svh);object-fit:contain;object-position:top center;margin-top:19%}
@@ -98,11 +98,11 @@ label{font-weight:700;font-size:14px}.row{display:flex;justify-content:space-bet
  .gTabs{flex-wrap:wrap}
  .gTabs button{padding:10px 13px}
 }
-</style><!-- build qa-phone-pc-20270101c --></head><body>
+</style><!-- build real-hang-20270101d --></head><body>
 <header class="hero" id="home"><div class="clouds"></div>
 <div class="topbar"><button id="menuBtn">☰ MENU</button><div class="logo">SHEREFU<small>FASHION</small></div>
 <div class="icons"><button id="langBtn">EN</button><button id="searchBtn" aria-label="Search">🔍</button><button id="bagBtn">BAG (<span id="bagCount">0</span>)</button></div></div>
-<div class="stage" id="stage"><svg class="rail" viewBox="0 0 1000 64" preserveAspectRatio="none" aria-hidden="true"><path d="M-20,6 Q500,86 1020,6"/></svg><button class="arrow" id="prev">‹</button><button class="arrow" id="next">›</button></div>
+<div class="stage" id="stage"><svg class="rail" id="railBack" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path id="railPath" d="M-20,4 Q500,79 1020,4"/></svg><svg class="railFront" id="railFront" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"></svg><button class="arrow" id="prev">‹</button><button class="arrow" id="next">›</button></div>
 <div class="heroInfo"><h2 id="heroName"></h2><div class="heroAm" id="heroAm"></div><div class="price" id="heroPrice"></div><button class="pill" id="exploreBtn">EXPLORE PIECE</button><div class="dots" id="dots"></div><div class="hint">SWIPE · HOVER THE EDGES · ለምዝኩ ይገትቱ</div></div>
 </header>
 
@@ -130,7 +130,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;justify-content:space-bet
 <button class="big" id="checkoutBtn">CHECK OUT / አዝዝ</button></aside>
 
 <div class="panel" id="productPanel"><div class="pgrid" style="grid-template-areas:'g' 'd' 'c'">
-<div class="gwrap" id="gWrap"><svg id="gHanger" viewBox="0 0 200 74" aria-hidden="true"><path d="M100 46 V27 C100 17 103 10 108 11 C112 12 113 18 109 20" fill="none" stroke="#9aa3ab" stroke-width="2" stroke-linecap="round"/><path d="M100 46 L20 66 M100 46 L180 66" fill="none" stroke="#d3a97c" stroke-width="8" stroke-linecap="round"/><path d="M20 66 H180" stroke="#c79c6d" stroke-width="5.5" stroke-linecap="round"/></svg><img id="pImg" src="img/burgundy-sweatshirt.webp" alt="Product">
+<div class="gwrap" id="gWrap"><svg id="gHanger" viewBox="0 0 200 74" aria-hidden="true"><path d="M100 46 V32 C100 23 103 18.5 108 19.5 C112.5 20.4 113.5 26 110 29.5" fill="none" stroke="#6f7a82" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M100 46 V32 C100 23 103 18.5 108 19.5 C112.5 20.4 113.5 26 110 29.5" fill="none" stroke="#c7cfd6" stroke-width="1.6" stroke-linecap="round"/><path d="M100 46 L20 66 M100 46 L180 66" fill="none" stroke="#d3a97c" stroke-width="8" stroke-linecap="round"/><path d="M20 66 H180" stroke="#c79c6d" stroke-width="5.5" stroke-linecap="round"/></svg><img id="pImg" src="img/burgundy-sweatshirt.webp" alt="Product">
 <button class="arrow" id="gPrev" style="left:8px">‹</button><button class="arrow" id="gNext" style="right:8px">›</button></div>
 <div style="grid-area:d;text-align:center;margin-top:-6px"><div class="gTabs" id="gTabs"><button data-g="0">ፊት · Front</button><button data-g="1">Model · ሞዴል</button><button data-g="2">ጨርቅ · Fabric</button></div><span id="gDots" style="font-size:11px;letter-spacing:5px;color:#2b2118"></span>
 <div id="gLabel" style="opacity:.6;font-size:10px;letter-spacing:.2em;margin-top:2px"></div></div>
@@ -164,7 +164,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;justify-content:space-bet
 <a id="tgLink" target="_blank" rel="noopener"><button class="ghost">Telegram ላይ ላክ</button></a></div></div>
 
 <div class="toast" id="toast"></div>
-<script src="products.js?v=qa-phone-pc-20270101c"></script>
+<script src="products.js?v=real-hang-20270101d"></script>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let products=JSON.parse(localStorage.getItem('sf_products_v3')||'null')||window.PRODUCTS;
@@ -182,21 +182,28 @@ const FRONT_IMG={"burgundy-sweatshirt": "data:image/webp;base64,UklGRoS3AABXRUJQ
 /* RAIL */
 function renderRail(){
  $$('.garment').forEach(e=>e.remove());const stage=$('#stage'),W=stage.clientWidth;
+ const spacing=Math.min(235,W*0.255),hooks=[];
+ products.slice(0,6).forEach((p,i)=>{let d=i-center;if(d>3)d-=6;if(d<-3)d+=6;const ad=Math.abs(d);if(ad<=2)hooks.push({x:W/2+d*spacing,dep:ad===0?6:ad===1?4:2.5})});
+ const sigma=Math.max(24,spacing*0.16),railYat=x=>{const t=x/W;let y=4+150*t*(1-t);for(const h of hooks){const dx=(x-h.x)/sigma;y+=h.dep*Math.exp(-dx*dx)}return y};
+ const railPts=(x0,x1)=>{let d='';for(let x=x0;x<=x1;x+=6)d+=(d?'L':'M')+x.toFixed(1)+','+railYat(x).toFixed(1);return d};
+ const rb=$('#railBack'),rf=$('#railFront');rb.setAttribute('viewBox','0 0 '+W+' 90');rf.setAttribute('viewBox','0 0 '+W+' 90');
+ $('#railPath').setAttribute('d',railPts(-20,W+20));
+ rf.innerHTML=hooks.map(h=>'<ellipse cx="'+(h.x+4)+'" cy="'+(railYat(h.x)+2.6)+'" rx="7" ry="2"/><path d="'+railPts(h.x+3.5,h.x+15)+'"/>').join('');
  products.slice(0,6).forEach((p,i)=>{
   let d=i-center; if(d>3)d-=6; if(d<-3)d+=6;
   const el=document.createElement('div');el.className='garment'+(d===0?' sway':'');
   const gw=Math.min(175,W*0.40), ad=Math.abs(d);
-  const x=W/2 + d*Math.min(235,W*0.255) - gw/2;
+  const x=W/2 + d*spacing - gw/2;
   el.style.left=x+'px';el.style.zIndex=10-ad;
-  const t=0.5+d*Math.min(235,W*0.255)/W, railY=6+160*t*(1-t);
+  const railY=railYat(W/2+d*spacing);
   el.style.opacity=ad>2?0.55:1-ad*0.13;
   const rot=ad===0?0:(ad===1?72:84), sx=ad===0?1:(ad===1?0.8:0.7), sc=1-ad*0.13;
   el.style.filter=`drop-shadow(0 14px 14px rgba(120,70,40,.25)) brightness(${1-ad*0.07})`;
-  el.style.top=(railY-0.045*gw*sc)+'px';
+  el.style.top=(railY-0.045*gw*sc)+'px';el.style.transformOrigin='50% '+(0.045*gw*sc)+'px';
   el.style.transform=`rotateY(${d<0?rot:-rot}deg) scaleX(${sx}) scale(${sc})`;
   const HANGMT={'burgundy-sweatshirt':'12%','navy-sweatshirt':'12%','cream-knit':'11%','orange-hoodie':'10%','olive-hoodie':'10%','trench-coat':'9%'};const HANGW={'trench-coat':'56%','orange-hoodie':'46%','olive-hoodie':'46%'};
-  const HTOP={'burgundy-sweatshirt':-.158,'navy-sweatshirt':-.158,'cream-knit':-.162,'orange-hoodie':-.140,'olive-hoodie':-.140,'trench-coat':-.155};
-  el.innerHTML=`<div class="gstack" style="margin-top:${HANGMT[p.id]||'12%'}"><img class="gback" src="${p.img}" alt="">${(p.id.includes('hoodie')||p.id==='trench-coat')?`<svg class="hanger" style="width:${HANGW[p.id]};top:${(HTOP[p.id]||-.14)*gw}px" viewBox="0 0 200 110" aria-hidden="true"><path d="M100 80 V36 C100 24 103 15 109 16 C114 17 115 24 110 27" fill="none" stroke="#9aa3ab" stroke-width="2" stroke-linecap="round"/><path d="M100 80 L22 100 M100 80 L178 100" fill="none" stroke="#d3a97c" stroke-width="10" stroke-linecap="round"/><path d="M22 100 H178" stroke="#c79c6d" stroke-width="7" stroke-linecap="round"/><rect x="97" y="76" width="6" height="8" rx="1.5" fill="#a7b0b8"/></svg>`:`<svg class="hanger" style="width:80%;top:${(HTOP[p.id]||-.14)*gw}px" viewBox="0 0 200 74" aria-hidden="true"><path d="M100 46 V27 C100 17 103 10 108 11 C112 12 113 18 109 20" fill="none" stroke="#9aa3ab" stroke-width="2" stroke-linecap="round"/><path d="M100 46 L20 66 M100 46 L180 66" fill="none" stroke="#d3a97c" stroke-width="8" stroke-linecap="round"/><path d="M100 49 L23 68 M100 49 L177 68" fill="none" stroke="#b98a5a" stroke-width="2.4" stroke-linecap="round" opacity=".65"/><path d="M20 66 H180" stroke="#c79c6d" stroke-width="5.5" stroke-linecap="round"/><rect x="95.5" y="41" width="9" height="9" rx="2" fill="#8a949c"/></svg>`}<img class="gfront" src="${FRONT_IMG[p.id]||p.img}" alt="${p.name}"></div>`;
+  const HTOP={'burgundy-sweatshirt':-.158,'navy-sweatshirt':-.158,'cream-knit':-.151,'orange-hoodie':-.140,'olive-hoodie':-.140,'trench-coat':-.146};
+  el.innerHTML=`<div class="gstack" style="margin-top:${HANGMT[p.id]||'12%'}"><img class="gback" src="${p.img}" alt="">${(p.id.includes('hoodie')||p.id==='trench-coat')?`<svg class="hanger" style="width:${HANGW[p.id]};top:${(HTOP[p.id]||-.14)*gw}px" viewBox="0 0 200 110" aria-hidden="true"><path d="M100 80 V48 C100 38 104 33 110 34 C115 35 116 42 111 45.5" fill="none" stroke="#6f7a82" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M100 80 V48 C100 38 104 33 110 34 C115 35 116 42 111 45.5" fill="none" stroke="#c7cfd6" stroke-width="1.6" stroke-linecap="round"/><path d="M100 80 L22 100 M100 80 L178 100" fill="none" stroke="#d3a97c" stroke-width="10" stroke-linecap="round"/><path d="M22 100 H178" stroke="#c79c6d" stroke-width="7" stroke-linecap="round"/><rect x="97" y="76" width="6" height="8" rx="1.5" fill="#a7b0b8"/></svg>`:`<svg class="hanger" style="width:80%;top:${(HTOP[p.id]||-.14)*gw}px" viewBox="0 0 200 74" aria-hidden="true"><path d="M100 46 V32 C100 23 103 18.5 108 19.5 C112.5 20.4 113.5 26 110 29.5" fill="none" stroke="#6f7a82" stroke-width="3" stroke-linecap="round" opacity=".55"/><path d="M100 46 V32 C100 23 103 18.5 108 19.5 C112.5 20.4 113.5 26 110 29.5" fill="none" stroke="#c7cfd6" stroke-width="1.6" stroke-linecap="round"/><path d="M100 46 L20 66 M100 46 L180 66" fill="none" stroke="#d3a97c" stroke-width="8" stroke-linecap="round"/><path d="M100 49 L23 68 M100 49 L177 68" fill="none" stroke="#b98a5a" stroke-width="2.4" stroke-linecap="round" opacity=".65"/><path d="M20 66 H180" stroke="#c79c6d" stroke-width="5.5" stroke-linecap="round"/><rect x="95.5" y="41" width="9" height="9" rx="2" fill="#8a949c"/></svg>`}<img class="gfront" src="${FRONT_IMG[p.id]||p.img}" alt="${p.name}"></div>`;
   el.onclick=()=>{if(d===0)openProduct(p);else{center=i;renderRail()}};
   stage.appendChild(el);
  });
