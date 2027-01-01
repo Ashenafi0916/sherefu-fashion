@@ -14,9 +14,9 @@ body{background:#fff7ef;color:#1c1712}button{cursor:pointer;border:0}img{display
 .stage{position:relative;height:45svh;min-height:300px;perspective:900px;margin-top:2.5svh}
 .rail{position:absolute;left:0;right:0;top:0;width:100%;height:64px;overflow:visible;pointer-events:none}.rail path{fill:none;stroke:#8a97a3;stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 1px 1px #fff8)}
 .garment{position:absolute;top:40px;width:min(175px,40vw);transform-origin:top center;transition:transform .9s cubic-bezier(.25,.75,.25,1),opacity .9s;cursor:pointer;filter:drop-shadow(0 18px 18px rgba(120,70,40,.28))}
-.hanger{position:absolute;left:50%;top:-4px;width:58%;transform:translateX(-50%);z-index:0;pointer-events:none;overflow:visible;filter:drop-shadow(0 2px 2px rgba(90,55,25,.35))}
-.garment img{position:relative;z-index:1;width:100%;height:min(255px,29svh);object-fit:contain;margin-top:11%}
-.sway{animation:sway 4.5s ease-in-out infinite}@keyframes sway{0%,100%{rotate:-1.1deg}50%{rotate:1.1deg}}
+.hanger{position:absolute;left:50%;top:-12px;width:84%;transform:translateX(-50%);z-index:0;pointer-events:none;overflow:visible;filter:drop-shadow(0 2px 2px rgba(90,55,25,.35))}
+.garment img{position:relative;z-index:1;width:100%;height:min(255px,29svh);object-fit:contain;object-position:top center;margin-top:19%}
+.sway{animation:sway 4.5s ease-in-out infinite}@keyframes sway{0%,100%{rotate:-.5deg}50%{rotate:.5deg}}
 .heroInfo{position:relative;z-index:5;text-align:center;padding:2px 16px 30px}
 .heroInfo h2{font-size:13px;font-weight:800;letter-spacing:.02em;color:#2b2118}
 .heroAm{font-size:11px;opacity:.65;margin-top:2px}
@@ -129,7 +129,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;justify-content:space-bet
 <button class="big" id="checkoutBtn">CHECK OUT / አዝዝ</button></aside>
 
 <div class="panel" id="productPanel"><div class="pgrid" style="grid-template-areas:'g' 'd' 'c'">
-<div class="gwrap" id="gWrap"><svg id="gHanger" viewBox="0 0 200 74" aria-hidden="true"><path d="M100 46 V25 C100 13 108 6 115 9 C122 12 122 21 115 24" fill="none" stroke="#6e7880" stroke-width="4" stroke-linecap="round"/><path d="M100 46 L64 67 M100 46 L136 67" fill="none" stroke="#d3a97c" stroke-width="8" stroke-linecap="round"/><path d="M64 67 H136" stroke="#c79c6d" stroke-width="5.5" stroke-linecap="round"/></svg><img id="pImg" src="img/burgundy-sweatshirt.webp" alt="Product">
+<div class="gwrap" id="gWrap"><svg id="gHanger" viewBox="0 0 200 74" aria-hidden="true"><path d="M100 46 V25 C100 13 108 6 115 9 C122 12 122 21 115 24" fill="none" stroke="#6e7880" stroke-width="4" stroke-linecap="round"/><path d="M100 46 L20 66 M100 46 L180 66" fill="none" stroke="#d3a97c" stroke-width="8" stroke-linecap="round"/><path d="M20 66 H180" stroke="#c79c6d" stroke-width="5.5" stroke-linecap="round"/></svg><img id="pImg" src="img/burgundy-sweatshirt.webp" alt="Product">
 <button class="arrow" id="gPrev" style="left:8px">‹</button><button class="arrow" id="gNext" style="right:8px">›</button></div>
 <div style="grid-area:d;text-align:center;margin-top:-6px"><div class="gTabs" id="gTabs"><button data-g="0">ፊት · Front</button><button data-g="1">Model · ሞዴል</button><button data-g="2">ጨርቅ · Fabric</button></div><span id="gDots" style="font-size:11px;letter-spacing:5px;color:#2b2118"></span>
 <div id="gLabel" style="opacity:.6;font-size:10px;letter-spacing:.2em;margin-top:2px"></div></div>
@@ -192,8 +192,8 @@ function renderRail(){
   el.style.filter=`drop-shadow(0 14px 14px rgba(120,70,40,.25)) brightness(${1-ad*0.07})`;
   el.style.top=(railY-0.045*gw*sc)+'px';
   el.style.transform=`rotateY(${d<0?rot:-rot}deg) scaleX(${sx}) scale(${sc})`;
-  const HANGMT={'burgundy-sweatshirt':'14%','navy-sweatshirt':'14%','cream-knit':'13%','orange-hoodie':'15%','olive-hoodie':'15%','trench-coat':'11%'};const HANGW={'trench-coat':'68%'};
-   el.innerHTML=`<svg class="hanger" style="width:${HANGW[p.id]||'58%'}" viewBox="0 0 200 74" aria-hidden="true"><path d="M100 46 V25 C100 13 108 6 115 9 C122 12 122 21 115 24" fill="none" stroke="#6e7880" stroke-width="4" stroke-linecap="round"/><path d="M100 46 L64 67 M100 46 L136 67" fill="none" stroke="#d3a97c" stroke-width="8" stroke-linecap="round"/><path d="M100 49 L66 69 M100 49 L134 69" fill="none" stroke="#b98a5a" stroke-width="2.4" stroke-linecap="round" opacity=".65"/><path d="M64 67 H136" stroke="#c79c6d" stroke-width="5.5" stroke-linecap="round"/><rect x="95.5" y="41" width="9" height="9" rx="2" fill="#8a949c"/></svg><img src="${p.img}" alt="${p.name}" style="margin-top:${HANGMT[p.id]||'7%'}">`;
+  const HANGMT={'burgundy-sweatshirt':'12%','navy-sweatshirt':'12%','cream-knit':'11%','orange-hoodie':'10%','olive-hoodie':'10%','trench-coat':'9%'};const HANGW={'trench-coat':'72%'};
+   el.innerHTML=`<svg class="hanger" style="width:${HANGW[p.id]||'84%'}" viewBox="0 0 200 74" aria-hidden="true"><path d="M100 46 V25 C100 13 108 6 115 9 C122 12 122 21 115 24" fill="none" stroke="#6e7880" stroke-width="4" stroke-linecap="round"/><path d="M100 46 L20 66 M100 46 L180 66" fill="none" stroke="#d3a97c" stroke-width="8" stroke-linecap="round"/><path d="M100 49 L23 68 M100 49 L177 68" fill="none" stroke="#b98a5a" stroke-width="2.4" stroke-linecap="round" opacity=".65"/><path d="M20 66 H180" stroke="#c79c6d" stroke-width="5.5" stroke-linecap="round"/><rect x="95.5" y="41" width="9" height="9" rx="2" fill="#8a949c"/></svg><img src="${p.img}" alt="${p.name}" style="margin-top:${HANGMT[p.id]||'7%'}">`;
   el.onclick=()=>{if(d===0)openProduct(p);else{center=i;renderRail()}};
   stage.appendChild(el);
  });
