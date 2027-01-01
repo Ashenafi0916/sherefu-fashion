@@ -14,8 +14,8 @@ body{background:#fff7ef;color:#1c1712}button{cursor:pointer;border:0}img{display
 .stage{position:relative;height:45svh;min-height:300px;perspective:900px;margin-top:2.5svh}
 .rail{position:absolute;left:0;right:0;top:0;width:100%;height:64px;overflow:visible;pointer-events:none}.rail path{fill:none;stroke:#8a97a3;stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 1px 1px #fff8)}
 .garment{position:absolute;top:40px;width:min(175px,40vw);transform-origin:top center;transition:transform .9s cubic-bezier(.25,.75,.25,1),opacity .9s;cursor:pointer;filter:drop-shadow(0 18px 18px rgba(120,70,40,.28))}
-.hanger{position:absolute;left:0;top:0;width:100%;z-index:3;pointer-events:none;overflow:visible;filter:drop-shadow(0 2px 2px rgba(90,55,25,.35))}
-.garment img{width:100%;height:min(255px,29svh);object-fit:contain;margin-top:16%}
+.hanger{position:absolute;left:50%;top:-4px;width:58%;transform:translateX(-50%);z-index:0;pointer-events:none;overflow:visible;filter:drop-shadow(0 2px 2px rgba(90,55,25,.35))}
+.garment img{position:relative;z-index:1;width:100%;height:min(255px,29svh);object-fit:contain;margin-top:11%}
 .sway{animation:sway 4.5s ease-in-out infinite}@keyframes sway{0%,100%{rotate:-1.1deg}50%{rotate:1.1deg}}
 .heroInfo{position:relative;z-index:5;text-align:center;padding:2px 16px 30px}
 .heroInfo h2{font-size:13px;font-weight:800;letter-spacing:.02em;color:#2b2118}
@@ -51,11 +51,11 @@ footer{background:#1c1712;color:#f5e9dc;padding:44px 20px;text-align:center;line
 .pgrid{display:grid;grid-template-columns:1fr;gap:14px;max-width:1180px;margin:auto}@media(min-width:760px){.pgrid{grid-template-columns:1.15fr .85fr;gap:10px 28px;align-items:start;grid-template-areas:'g c' 'd c'!important}}
 .pgrid>div:last-child{background:rgba(255,248,236,.9);backdrop-filter:blur(10px);border:1px solid #ffffff90;border-radius:18px;padding:24px 26px;box-shadow:0 24px 60px #8a4a1a38;position:relative}.gwrap{grid-area:g;position:relative;overflow:hidden;height:min(46svh,430px)}
 @media(min-width:760px){.gwrap{height:min(74svh,660px)}}
-.pgrid img{height:100%;width:100%;object-fit:contain;background:transparent;padding:26px 10px 6px;transition:transform .45s,opacity .3s;filter:drop-shadow(0 22px 22px rgba(120,70,40,.3))}
+.pgrid img{position:relative;z-index:1;height:100%;width:100%;object-fit:contain;background:transparent;padding:26px 10px 6px;transition:transform .45s,opacity .3s;filter:drop-shadow(0 22px 22px rgba(120,70,40,.3))}
 .pgrid img.model{object-fit:contain;padding:0;filter:none;opacity:1;border-radius:18px}
 .gTabs{display:flex;gap:8px;justify-content:center;margin:10px 0 2px}.gTabs button{padding:11px 18px;border-radius:999px;background:#ffffffcc;border:1.5px solid #2b211855;font-weight:800;font-size:13px;color:#2b2118}.gTabs button.on{background:#171310;color:#fff;border-color:#171310}
 .pgrid img.fabric{object-fit:cover;padding:0;filter:none}
-#gHanger{position:absolute;left:50%;top:2%;width:min(190px,42%);transform:translateX(-50%);z-index:3;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(90,55,25,.35))}
+#gHanger{position:absolute;left:50%;top:0;width:min(122px,32%);transform:translateX(-50%);z-index:0;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(90,55,25,.35))}
 .crumb{font-size:9.5px;letter-spacing:.18em;opacity:.55;font-weight:700;text-transform:uppercase;margin-bottom:8px}
 #pName{font-size:21px;font-weight:800}
 .shipNote{font-size:11px;opacity:.6;margin-top:2px}
@@ -177,9 +177,10 @@ function renderRail(){
   el.style.opacity=ad>2?0.55:1-ad*0.13;
   const rot=ad===0?0:(ad===1?72:84), sx=ad===0?1:(ad===1?0.8:0.7), sc=1-ad*0.13;
   el.style.filter=`drop-shadow(0 14px 14px rgba(120,70,40,.25)) brightness(${1-ad*0.07})`;
-  el.style.top=(railY-0.065*gw*sc)+'px';
+  el.style.top=(railY-0.045*gw*sc)+'px';
   el.style.transform=`rotateY(${d<0?rot:-rot}deg) scaleX(${sx}) scale(${sc})`;
-  el.innerHTML=`<svg class="hanger" viewBox="0 0 200 74" aria-hidden="true"><path d="M100 46 V25 C100 13 108 6 115 9 C122 12 122 21 115 24" fill="none" stroke="#6e7880" stroke-width="4" stroke-linecap="round"/><path d="M100 46 L64 67 M100 46 L136 67" fill="none" stroke="#d3a97c" stroke-width="8" stroke-linecap="round"/><path d="M100 49 L66 69 M100 49 L134 69" fill="none" stroke="#b98a5a" stroke-width="2.4" stroke-linecap="round" opacity=".65"/><path d="M64 67 H136" stroke="#c79c6d" stroke-width="5.5" stroke-linecap="round"/><rect x="95.5" y="41" width="9" height="9" rx="2" fill="#8a949c"/></svg><img src="${p.img}" alt="${p.name}">`;
+  const HANGMT={'burgundy-sweatshirt':'-0.5%','navy-sweatshirt':'-0.5%','cream-knit':'2%','orange-hoodie':'7.5%','olive-hoodie':'7.5%','trench-coat':'15.5%'};
+   el.innerHTML=`<svg class="hanger" viewBox="0 0 200 74" aria-hidden="true"><path d="M100 46 V25 C100 13 108 6 115 9 C122 12 122 21 115 24" fill="none" stroke="#6e7880" stroke-width="4" stroke-linecap="round"/><path d="M100 46 L64 67 M100 46 L136 67" fill="none" stroke="#d3a97c" stroke-width="8" stroke-linecap="round"/><path d="M100 49 L66 69 M100 49 L134 69" fill="none" stroke="#b98a5a" stroke-width="2.4" stroke-linecap="round" opacity=".65"/><path d="M64 67 H136" stroke="#c79c6d" stroke-width="5.5" stroke-linecap="round"/><rect x="95.5" y="41" width="9" height="9" rx="2" fill="#8a949c"/></svg><img src="${p.img}" alt="${p.name}" style="margin-top:${HANGMT[p.id]||'7%'}">`;
   el.onclick=()=>{if(d===0)openProduct(p);else{center=i;renderRail()}};
   stage.appendChild(el);
  });
