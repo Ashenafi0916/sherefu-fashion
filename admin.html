@@ -14,7 +14,7 @@ Edit products here. Changes save on this device. To publish for everyone, Export
 <button id="reset" style="background:#1c1712">Demo መልስ / Reset demo</button>
 <h2>ትዕዛዞች / Orders (this device)</h2><div id="orders"></div>
 <script src="products.js"></script><script>
-let products=JSON.parse(localStorage.getItem('sf_products')||'null')||JSON.parse(JSON.stringify(window.PRODUCTS));
+let products=JSON.parse(localStorage.getItem('sf_products_v2')||'null')||JSON.parse(JSON.stringify(window.PRODUCTS));
 const $=s=>document.querySelector(s);
 function render(){$('#list').innerHTML=products.map((p,i)=>`<div class="card">
 <label>ስም / Name</label><input data-i="${i}" data-k="name" value="${p.name}">
@@ -28,8 +28,8 @@ document.querySelectorAll('input').forEach(inp=>inp.oninput=()=>{const p=product
 p[k]=k==='price'?+inp.value:k==='colors'?inp.value.split(',').map(s=>s.trim()):inp.value;});
 document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{products.splice(+b.dataset.del,1);render();});}
 $('#add').onclick=()=>{products.push({id:'p'+Date.now(),name:'New Product',nameAm:'አዲስ ዕቃ',price:1000,category:'New',colors:['Black'],sizes:['XS','S','M','L','XL'],img:products[0].img,desc:'',fabric:''});render();};
-$('#save').onclick=()=>{localStorage.setItem('sf_products',JSON.stringify(products));alert('ተቀምጧል ✅ Saved');};
-$('#reset').onclick=()=>{localStorage.removeItem('sf_products');location.reload();};
+$('#save').onclick=()=>{localStorage.setItem('sf_products_v2',JSON.stringify(products));alert('ተቀምጧል ✅ Saved');};
+$('#reset').onclick=()=>{localStorage.removeItem('sf_products_v2');location.reload();};
 $('#export').onclick=()=>{const txt='window.PRODUCTS = '+JSON.stringify(products,null,1)+';';
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript'}));a.download='products-export.js';a.click();};
 const orders=JSON.parse(localStorage.getItem('sf_orders')||'[]');
