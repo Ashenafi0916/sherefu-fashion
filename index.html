@@ -397,6 +397,70 @@ footer{background:var(--dark);color:var(--cream);padding:80px 0 40px;overflow:hi
   background:rgba(14,13,11,.7);color:var(--cream);font-size:1.2rem;z-index:2}
 @media(max-width:700px){.modal-card{grid-template-columns:1fr}.modal-card img{height:42svh;min-height:0}.modal-body{padding:24px}}
 
+
+/* ---------- e-commerce layer: bag drawer, hearts, product view ---------- */
+.how-strip{padding:34px 0 6px}
+.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.how-step{display:flex;gap:14px;align-items:flex-start;border-top:2px solid var(--gold2);padding-top:16px}
+.how-step .n{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:800;font-size:1.7rem;color:var(--gold);line-height:1}
+.how-step b{display:block;font-size:1rem;margin-bottom:4px}
+.how-step span{color:var(--muted);font-size:.9rem;line-height:1.5}
+@media(max-width:700px){.how-grid{grid-template-columns:1fr;gap:14px}.how-strip{padding-top:26px}}
+.look-media{position:relative;cursor:pointer}
+.heart-btn{position:absolute;top:12px;right:12px;z-index:3;width:48px;height:48px;border-radius:50%;
+  border:1px solid rgba(23,19,13,.12);background:rgba(255,250,240,.94);color:#17130d;font-size:1.25rem;
+  display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.22);transition:transform .2s,background .2s,color .2s}
+.heart-btn:hover{transform:scale(1.1)}
+.heart-btn.saved{background:var(--magenta);color:#fff;border-color:var(--magenta)}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}
+.price-ask{font-weight:800;font-size:.92rem;letter-spacing:.02em}
+.dots{display:inline-flex;gap:5px}
+.dots i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(23,19,13,.25);display:block}
+.bag-overlay{position:fixed;inset:0;background:rgba(8,7,5,.6);backdrop-filter:blur(4px);z-index:104;
+  opacity:0;pointer-events:none;transition:opacity .3s}
+.bag-overlay.open{opacity:1;pointer-events:auto}
+.bag-drawer{position:fixed;top:0;right:0;height:100dvh;width:min(420px,100vw);z-index:110;background:var(--surface);
+  color:var(--ink);box-shadow:-24px 0 60px rgba(0,0,0,.35);transform:translateX(105%);
+  transition:transform .45s cubic-bezier(.2,.8,.25,1);display:flex;flex-direction:column}
+.bag-drawer.open{transform:none}
+.bag-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 22px;
+  border-bottom:1px solid var(--line)}
+.bag-head h3{font-family:"Bodoni Moda",serif;font-size:1.7rem;margin:0}
+.bag-head h3 span{color:var(--gold);font-style:italic}
+.bag-close{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;
+  color:var(--ink);font-size:1.1rem;flex:none}
+.bag-items{flex:1;overflow:auto;padding:18px 22px;display:flex;flex-direction:column;gap:12px}
+.bag-foot{padding:18px 22px calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border-top:1px solid var(--line);display:flex;flex-direction:column;gap:10px}
+.bag-foot .btn{width:100%;justify-content:center}
+.bag-foot .btn-ghost{color:var(--ink);border-color:var(--line)}
+.bag-note{font-size:.86rem;color:var(--muted);line-height:1.55;margin:2px 0 0;text-align:center}
+.bag-empty{text-align:center;color:var(--muted);line-height:1.65;padding:34px 6px}
+.bag-empty .big{font-size:2.6rem;display:block;margin-bottom:10px;color:var(--gold)}
+.crumb{font-size:.74rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,236,217,.55)}
+.modal-media{position:relative;overflow:hidden;cursor:zoom-in;min-height:320px}
+.modal-media img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.modal-media.zoomed{cursor:zoom-out}
+.modal-media.zoomed img{transform:scale(1.85)}
+.zoom-hint{position:absolute;left:14px;bottom:14px;background:rgba(14,13,11,.72);color:var(--cream);
+  border:1px solid rgba(246,236,217,.35);border-radius:999px;padding:8px 14px;font-size:.78rem;font-weight:700;
+  pointer-events:none}
+.modal-price{display:flex;align-items:center;gap:14px;margin:14px 0 4px;font-weight:800;font-size:1.05rem}
+.modal-label{font-size:.74rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--gold2);margin:20px 0 10px}
+.modal .size-row button{min-height:48px}
+.detail-rows{margin:6px 0 0;padding:0;list-style:none}
+.detail-rows li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;
+  border-bottom:1px solid rgba(246,236,217,.14);font-size:.94rem}
+.detail-rows li span:first-child{color:rgba(246,236,217,.6)}
+.detail-rows li span:last-child{font-weight:700;text-align:right}
+.also{margin-top:26px}
+.also-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.also-grid button{background:transparent;border:0;padding:0;text-align:left;color:var(--cream);min-height:44px}
+.also-grid img{width:100%;height:auto;aspect-ratio:3/3.6;object-fit:cover;object-position:top center;border-radius:12px;min-height:0}
+.also-grid span{display:block;font-family:"Bodoni Moda",serif;font-size:.95rem;line-height:1.15;margin-top:7px}
+.modal-actions{position:sticky;bottom:-34px;background:var(--dark2);padding:16px 0 4px;margin-top:24px}
+@media(max-width:700px){.modal-media{min-height:0;height:42svh}.modal-actions{bottom:-24px}}
+
 /* reveal */
 .reveal{opacity:0;transform:translateY(44px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.75,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -482,6 +546,15 @@ footer{background:var(--dark);color:var(--cream);padding:80px 0 40px;overflow:hi
 </header>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+
+<div class="wrap how-strip" aria-label="How to order">
+  <div class="how-grid">
+    <div class="how-step"><div class="n">1</div><div><b>Choose a look</b><span>Tap ♡ Save on the looks you love.</span></div></div>
+    <div class="how-step"><div class="n">2</div><div><b>Pick your size</b><span>On the rack, or inside any look.</span></div></div>
+    <div class="how-step"><div class="n">3</div><div><b>Message us</b><span>Copy your message and send it on Telegram or TikTok. We reply with price and availability.</span></div></div>
+  </div>
+</div>
 
 <section class="rack-sec" id="rack">
   <div class="wrap">
@@ -693,6 +766,21 @@ footer{background:var(--dark);color:var(--cream);padding:80px 0 40px;overflow:hi
   <a class="mb-gold" href="#enquire">Ask about a look</a>
 </div>
 
+
+<div class="bag-overlay" id="bagOverlay"></div>
+<aside class="bag-drawer" id="bagDrawer" role="dialog" aria-modal="true" aria-labelledby="bagTitle" aria-hidden="true">
+  <div class="bag-head">
+    <h3 id="bagTitle">Your saved looks <span id="bagCount"></span></h3>
+    <button class="bag-close" id="bagClose" type="button" aria-label="Close saved looks">✕</button>
+  </div>
+  <div class="bag-items" id="bagItems"></div>
+  <div class="bag-foot" id="bagFoot">
+    <button class="btn btn-gold" id="bagCopy" type="button">Copy my message</button>
+    <a class="btn btn-ghost" href="https://t.me/milkiiuqub0988097281" target="_blank" rel="noopener">Send on Telegram ↗</a>
+    <p class="bag-note">Ask us for price and availability — we reply fast.<br>TikTok <b>@sherefu.fashion</b> · <b>@sherefu28</b></p>
+  </div>
+</aside>
+
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <button class="modal-close" id="modalClose" type="button" aria-label="Close">✕</button>
   <div class="modal-card" id="modalCard"></div>
@@ -722,6 +810,12 @@ var LOOKS=[
   tags:["Mustard & teal","Wide-leg","Cropped jacket","Sneaker-ready"],
   score:{celebration:0,evening:0,sharp:0,day:3,regal:0,joyful:2,cool:1,easy:3,emerald:0,magenta:0,terracotta:1,sunshine:4}}
 ];
+LOOKS[0].colors=["#075e46","#c9a24b"];
+LOOKS[1].colors=["#c2187a","#1d2fb8"];
+LOOKS[2].colors=["#b4532a","#f0e2c8"];
+LOOKS[3].colors=["#e8a90c","#0b5a63"];
+function dotsHTML(l){return '<span class="dots" aria-hidden="true">'+l.colors.map(function(c){
+  return '<i style="background:'+c+'"></i>'}).join("")+'</span>'}
 var saved=new Set();
 var $=function(s){return document.querySelector(s)};
 
@@ -747,9 +841,12 @@ function renderLooks(){
   $("#looks").innerHTML=LOOKS.map(function(l){
     var isSaved=saved.has(l.id);
     return '<article class="look reveal in" data-cat="'+l.cat+'">'
-      +'<img src="'+l.img+'" alt="'+l.alt+'" loading="lazy">'
+      +'<div class="look-media" data-view="'+l.id+'"><img src="'+l.img+'" alt="'+l.alt+'" loading="lazy">'
+      +'<button class="heart-btn'+(isSaved?" saved":"")+'" type="button" data-save="'+l.id+'" '
+      +'aria-label="'+(isSaved?"Remove ":"Save ")+l.name+'">'+(isSaved?"♥":"♡")+'</button></div>'
       +'<div class="look-body"><div class="look-cat">'+l.catLabel+'</div>'
       +'<h3>'+l.name+'</h3><p>'+l.blurb+'</p>'
+      +'<div class="price-row"><span class="price-ask">Ask for price</span>'+dotsHTML(l)+'</div>'
       +'<div class="look-actions">'
       +'<button class="mini'+(isSaved?" saved":"")+'" type="button" data-save="'+l.id+'">'+(isSaved?"♥ Saved":"♡ Save")+'</button>'
       +'<button class="mini solid" type="button" data-view="'+l.id+'">See look</button>'
@@ -775,49 +872,85 @@ document.addEventListener("click",function(e){
   var s=e.target.closest("[data-save]");
   if(s){toggleSave(s.dataset.save);return}
   var v=e.target.closest("[data-view]");
-  if(v){openModal(v.dataset.view);return}
+  if(v){closeBag();openModal(v.dataset.view);return}
   var r=e.target.closest("[data-remove]");
   if(r){toggleSave(r.dataset.remove);return}
 });
 function toggleSave(id){
   var look=LOOKS.find(function(l){return l.id===id});
   if(saved.has(id)){saved.delete(id);toast("Removed “"+look.name+"” from your saved looks")}
-  else{saved.add(id);toast("♥ Saved “"+look.name+"” — find it in your enquiry below")}
+  else{saved.add(id);toast("♥ Saved “"+look.name+"”")}
   renderLooks();renderResult();renderEnquiry();
+  document.querySelectorAll('#modal [data-save="'+id+'"]').forEach(function(b){
+    var on=saved.has(id);b.classList.toggle("saved",on);b.textContent=on?"♥ Saved":"♡ Save";});
   if(typeof renderRack==="function"&&document.getElementById("rackCards").children.length)renderRack();
   var f=document.querySelector('[data-filter][aria-pressed="true"]').dataset.filter;
   document.querySelectorAll(".look").forEach(function(card){
     card.classList.toggle("hide",f!=="all"&&card.dataset.cat!==f);
   });
 }
-$("#savedBtn").addEventListener("click",function(){
-  document.getElementById("enquire").scrollIntoView({behavior:"smooth"});
-});
+$("#savedBtn").addEventListener("click",openBag);
 
 /* modal */
 function openModal(id){
   var l=LOOKS.find(function(x){return x.id===id});
   var isSaved=saved.has(id);
-  $("#modalCard").innerHTML='<img src="'+l.img+'" alt="'+l.alt+'">'
-    +'<div class="modal-body"><div class="look-cat" style="color:var(--gold2)">'+l.catLabel+'</div>'
-    +'<h3 id="modalTitle">'+l.name+'</h3><p>'+l.blurb+'</p>'
-    +'<div class="tags">'+l.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join("")+'</div>'
-    +'<div class="look-actions">'
+  var others=LOOKS.filter(function(x){return x.id!==id});
+  $("#modalCard").innerHTML='<div class="modal-media" id="modalMedia" title="Tap to zoom">'
+    +'<img src="'+l.img+'" alt="'+l.alt+'"><span class="zoom-hint">Tap photo to zoom</span></div>'
+    +'<div class="modal-body"><div class="crumb">Looks / '+l.catLabel+'</div>'
+    +'<h3 id="modalTitle">'+l.name+'</h3>'
+    +'<div class="modal-price"><span>Ask for price</span>'+dotsHTML(l)+'</div>'
+    +'<p>'+l.blurb+'</p>'
+    +'<div class="modal-label">Colour — '+l.tags[0]+'</div>'
+    +'<div class="modal-label">Pick your size</div>'
+    +'<div class="size-row" id="modalSizes">'
+    +RACK_SIZES.map(function(sz){
+        return '<button type="button" data-modal-size="'+sz+'" aria-pressed="'+(rackSize===sz)+'">'+sz+'</button>';
+      }).join("")
+    +'</div>'
+    +'<ul class="detail-rows">'
+    +'<li><span>Style</span><span>'+l.catLabel+'</span></li>'
+    +'<li><span>Details</span><span>'+l.tags.slice(1).join(" · ")+'</span></li>'
+    +'<li><span>Price &amp; availability</span><span>Message us</span></li>'
+    +'</ul>'
+    +'<div class="also"><div class="modal-label">You may also like</div><div class="also-grid">'
+    +others.map(function(o){
+        return '<button type="button" data-view="'+o.id+'" aria-label="View '+o.name+'">'
+          +'<img src="'+o.img+'" alt="" loading="lazy"><span>'+o.name+'</span></button>';
+      }).join("")
+    +'</div></div>'
+    +'<div class="look-actions modal-actions">'
     +'<button class="mini'+(isSaved?" saved":"")+'" type="button" data-save="'+l.id+'" style="color:var(--cream);border-color:rgba(246,236,217,.4)">'+(isSaved?"♥ Saved":"♡ Save")+'</button>'
     +'<button class="mini solid" type="button" id="modalEnquire" style="background:var(--gold2);border-color:var(--gold2);color:#17130d">Ask us</button>'
     +'</div></div>';
   $("#modal").classList.add("open");
   document.body.style.overflow="hidden";
+  var media=$("#modalMedia"),mimg=media.querySelector("img");
+  media.addEventListener("click",function(e){
+    var r=media.getBoundingClientRect();
+    mimg.style.transformOrigin=((e.clientX-r.left)/r.width*100)+"% "+((e.clientY-r.top)/r.height*100)+"%";
+    media.classList.toggle("zoomed");
+    media.querySelector(".zoom-hint").textContent=media.classList.contains("zoomed")?"Tap to zoom out":"Tap photo to zoom";
+  });
+  document.querySelectorAll("[data-modal-size]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      rackSize=(rackSize===btn.dataset.modalSize)?"":btn.dataset.modalSize;
+      $("#fSize").value=rackSize;updateMessage();renderRack();
+      document.querySelectorAll("[data-modal-size]").forEach(function(b){
+        b.setAttribute("aria-pressed",b.dataset.modalSize===rackSize?"true":"false")});
+      toast(rackSize?("Size "+rackSize+" — added to your message below"):"Size cleared");
+    });
+  });
   $("#modalEnquire").addEventListener("click",function(){
     if(!saved.has(id))toggleSave(id);
-    closeModal();
-    document.getElementById("enquire").scrollIntoView({behavior:"smooth"});
+    closeModal();openBag();
   });
 }
 function closeModal(){$("#modal").classList.remove("open");document.body.style.overflow=""}
 $("#modalClose").addEventListener("click",closeModal);
 $("#modal").addEventListener("click",function(e){if(e.target===this)closeModal()});
-document.addEventListener("keydown",function(e){if(e.key==="Escape")closeModal()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){closeModal();closeBag()}});
 
 /* lookbook */
 $("#book").innerHTML=LOOKS.map(function(l){
@@ -1013,7 +1146,7 @@ function renderEnquiry(){
         +'<button type="button" data-remove="'+l.id+'" aria-label="Remove '+l.name+'">✕</button></div>';
     }).join("");
   }
-  updateMessage();
+  updateMessage();renderBag();
 }
 function updateMessage(){
   var name=$("#fName").value.trim(),size=$("#fSize").value,
@@ -1039,7 +1172,49 @@ document.getElementById("fSize").addEventListener("change",function(){
 });
 renderEnquiry();
 
-$("#copyBtn").addEventListener("click",function(){
+$("#copyBtn").addEventListener("click",copyMessage);
+
+
+/* ---------- saved-looks bag (cart drawer) ---------- */
+function renderBag(){
+  $("#bagCount").textContent=saved.size?("("+saved.size+")"):"";
+  var box=$("#bagItems");
+  if(saved.size===0){
+    box.innerHTML='<div class="bag-empty"><span class="big">♡</span>Your bag is empty.<br>'
+      +'Tap <b>♡ Save</b> on a look you love and it will wait for you here.'
+      +'<br><br><button class="btn btn-gold" type="button" id="bagShop">Shop the looks</button></div>';
+    var shop=$("#bagShop");
+    if(shop)shop.addEventListener("click",function(){
+      closeBag();document.getElementById("collection").scrollIntoView({behavior:"smooth"});});
+  }else{
+    box.innerHTML=[...saved].map(function(id){
+      var l=LOOKS.find(function(x){return x.id===id});
+      return '<div class="saved-item"><img src="'+l.img+'" alt="">'
+        +'<div><b>'+l.name+'</b><span>'+l.catLabel+' · '+l.tags[0]
+        +(rackSize?(' · Size '+rackSize):' · Size: not picked yet')+'</span>'
+        +'<br><span>Ask for price</span></div>'
+        +'<button type="button" data-remove="'+l.id+'" aria-label="Remove '+l.name+'">✕</button></div>';
+    }).join("");
+  }
+  $("#bagFoot").style.display=saved.size?"flex":"none";
+}
+function openBag(){
+  renderBag();
+  $("#bagDrawer").classList.add("open");
+  $("#bagDrawer").setAttribute("aria-hidden","false");
+  $("#bagOverlay").classList.add("open");
+  document.body.style.overflow="hidden";
+  $("#bagClose").focus();
+}
+function closeBag(){
+  var d=$("#bagDrawer");if(!d||!d.classList.contains("open"))return;
+  d.classList.remove("open");d.setAttribute("aria-hidden","true");
+  $("#bagOverlay").classList.remove("open");
+  if(!$("#modal").classList.contains("open"))document.body.style.overflow="";
+}
+$("#bagClose").addEventListener("click",closeBag);
+$("#bagOverlay").addEventListener("click",closeBag);
+function copyMessage(){
   var text=$("#msgPreview").textContent;
   function done(){toast("✦ Copied! Now send it to us on Telegram or TikTok")}
   if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -1050,7 +1225,8 @@ $("#copyBtn").addEventListener("click",function(){
     ta.select();try{document.execCommand("copy");done()}catch(e){toast("Select the message text to copy it manually")}
     ta.remove();
   }
-});
+}
+$("#bagCopy").addEventListener("click",copyMessage);
 
 /* nav + reveal + scroll motion */
 var nav=$("#nav");
