@@ -202,6 +202,36 @@ h2 em{font-style:italic;font-weight:500;color:var(--gold)}
 .book figcaption small{display:block;font-family:Archivo,sans-serif;font-size:.72rem;font-weight:700;
   letter-spacing:.24em;text-transform:uppercase;color:var(--gold2);margin-bottom:4px}
 
+/* ---------- tiktok ---------- */
+.tiktok-sec{background:var(--dark);color:var(--cream);position:relative;overflow:hidden}
+.tiktok-sec::before{content:"@sherefu.fashion";position:absolute;left:-1%;bottom:-4%;
+  font-family:"Bodoni Moda",serif;font-style:italic;font-size:clamp(4rem,11vw,9.5rem);font-weight:700;
+  color:transparent;-webkit-text-stroke:1px rgba(246,236,217,.09);line-height:1;white-space:nowrap;pointer-events:none}
+.tiktok-sec .sec-head p{color:rgba(246,236,217,.72)}
+.vid-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;position:relative;z-index:1}
+@media(max-width:700px){.vid-grid{grid-template-columns:1fr}}
+.vid-card{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;
+  aspect-ratio:4/4.6;border-radius:24px;padding:28px;text-decoration:none;color:var(--cream);
+  background:linear-gradient(160deg,#221c14,#100e0a 62%);border:1px solid rgba(246,236,217,.18);
+  overflow:hidden;transition:transform .35s,border-color .35s}
+@media(max-width:700px){.vid-card{aspect-ratio:4/3.4}}
+.vid-card:hover{transform:translateY(-5px);border-color:var(--gold2)}
+.vid-card .vid-word{position:absolute;top:14px;left:24px;font-family:"Bodoni Moda",serif;font-weight:900;
+  font-size:clamp(3.4rem,7vw,5.6rem);line-height:1;color:transparent;
+  -webkit-text-stroke:1.5px rgba(201,162,75,.45);letter-spacing:.02em}
+.vid-play{position:absolute;top:26px;right:26px;width:64px;height:64px;border-radius:50%;
+  border:1px solid rgba(246,236,217,.45);display:grid;place-items:center;background:rgba(14,13,11,.55)}
+.vid-play svg{width:22px;height:22px;fill:var(--gold2);margin-left:3px}
+.vid-handle{font-size:.78rem;font-weight:800;letter-spacing:.24em;text-transform:uppercase;color:var(--gold2)}
+.vid-card h3{font-family:"Bodoni Moda",serif;font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1.05;margin:0}
+.vid-card p{color:rgba(246,236,217,.74);line-height:1.6;margin:0;max-width:26rem}
+.vid-watch{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;background:var(--gold2);
+  color:#17130d;font-weight:800;font-size:.92rem;border-radius:999px;padding:13px 24px;min-height:48px}
+.tiktok-contact{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:34px;position:relative;z-index:1}
+.tiktok-contact span{color:rgba(246,236,217,.72);line-height:1.6}
+@media(max-width:700px){.tiktok-contact .btn{flex:1 1 100%;justify-content:center;padding:16px 20px}
+  .cta-row .btn{flex:1 1 100%;justify-content:center;padding:16px 20px}}
+
 /* ---------- enquiry ---------- */
 .enquiry-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
 @media(max-width:900px){.enquiry-grid{grid-template-columns:1fr}}
@@ -274,10 +304,9 @@ footer{background:var(--dark);color:var(--cream);padding:80px 0 40px;overflow:hi
   <div class="wrap nav-in">
     <a class="logo" href="#top">SHEREFU<span> ✦</span> FASHION</a>
     <div class="nav-links">
-      <a href="#collection">Collection</a>
-      <a href="#finder">Style Finder</a>
-      <a href="#lookbook">Lookbook</a>
-      <a href="#enquire">Enquire</a>
+      <a href="#collection">Looks</a>
+      <a href="#tiktok">TikTok</a>
+      <a href="#enquire">Ask Us</a>
     </div>
     <button class="saved-btn" id="savedBtn" type="button">♥ Saved <b id="savedCount">0</b></button>
   </div>
@@ -290,10 +319,10 @@ footer{background:var(--dark);color:var(--cream);padding:80px 0 40px;overflow:hi
     <div class="hero-copy">
       <div class="eyebrow">Sherefu Fashion</div>
       <h1>Wear<br>the <em>room.</em></h1>
-      <p>Bold colour. Sculptural cuts. Fabric that moves before you do. Sherefu pieces are made for the entrance — and everything after it.</p>
+      <p>Beautiful clothes in bold colours, made to be seen. Choose a look you love, then message us.</p>
       <div class="cta-row">
-        <a class="btn btn-gold" href="#collection">Explore the collection ↓</a>
-        <a class="btn btn-ghost" href="#finder">Find your look</a>
+        <a class="btn btn-gold" href="#collection">See the looks ↓</a>
+        <a class="btn btn-ghost" href="#tiktok">▶ Watch on TikTok</a>
       </div>
     </div>
     <div class="hero-img" id="heroImg">
@@ -315,10 +344,10 @@ footer{background:var(--dark);color:var(--cream);padding:80px 0 40px;overflow:hi
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <div class="eyebrow">The Collection</div>
-        <h2>Four ways to<br><em>make an entrance</em></h2>
+        <div class="eyebrow">Our Looks</div>
+        <h2>Choose<br><em>your look</em></h2>
       </div>
-      <p>Save the looks you love, then send one enquiry with all of them. Tap any look to see it up close.</p>
+      <p>Tap a look to see it big. Tap ♡ Save on the looks you love.</p>
     </div>
     <div class="filters" role="group" aria-label="Filter looks">
       <button class="chip" type="button" data-filter="all" aria-pressed="true">All looks</button>
@@ -332,14 +361,14 @@ footer{background:var(--dark);color:var(--cream);padding:80px 0 40px;overflow:hi
 
 <section class="manifesto">
   <div class="wrap">
-    <p class="big-line reveal">Fashion is not what you put on. It is <em>how the room changes</em> when you walk in.</p>
+    <p class="big-line reveal">Walk in. <em>Everyone looks.</em> That is Sherefu.</p>
     <div class="principles">
-      <div class="principle reveal"><div class="num">— 01</div><h3>Colour with intent</h3>
-        <p>Emerald against gold. Magenta against royal blue. Every palette is chosen to be seen from across the room, not just up close.</p></div>
-      <div class="principle reveal"><div class="num">— 02</div><h3>Cut that moves</h3>
-        <p>Drapes, sweeps and wide legs that catch the light as you walk, dance and turn. Still photos never tell the whole story.</p></div>
-      <div class="principle reveal"><div class="num">— 03</div><h3>Made to be remembered</h3>
-        <p>One strong silhouette beats ten forgettable ones. Each Sherefu look is built around a single unforgettable moment.</p></div>
+      <div class="principle reveal"><div class="num">— 01</div><h3>Bold colours</h3>
+        <p>Green and gold. Pink and blue. Colours people see from far away.</p></div>
+      <div class="principle reveal"><div class="num">— 02</div><h3>Made to move</h3>
+        <p>Long, flowing clothes that look beautiful when you walk and dance.</p></div>
+      <div class="principle reveal"><div class="num">— 03</div><h3>Hard to forget</h3>
+        <p>One strong look. People remember you.</p></div>
     </div>
   </div>
 </section>
@@ -348,10 +377,10 @@ footer{background:var(--dark);color:var(--cream);padding:80px 0 40px;overflow:hi
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <div class="eyebrow">Style Finder</div>
-        <h2>Not sure?<br><em>Answer three things.</em></h2>
+        <div class="eyebrow">Help Me Choose</div>
+        <h2>Not sure?<br><em>Answer 3 questions.</em></h2>
       </div>
-      <p>Tell us the moment, the mood and the colour — we will point you to your look.</p>
+      <p>We will show you the best look for you.</p>
     </div>
     <div class="finder-grid">
       <div>
@@ -386,12 +415,48 @@ footer{background:var(--dark);color:var(--cream);padding:80px 0 40px;overflow:hi
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <div class="eyebrow">Lookbook</div>
-        <h2>The <em>editorial</em></h2>
+        <div class="eyebrow">Photos</div>
+        <h2>See the <em>looks</em></h2>
       </div>
-      <p>Tap a frame to view the look in full.</p>
+      <p>Tap a photo to see it big.</p>
     </div>
     <div class="book" id="book"></div>
+  </div>
+</section>
+
+<section class="tiktok-sec" id="tiktok">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">TikTok</div>
+        <h2>Watch us<br><em>on TikTok</em></h2>
+      </div>
+      <p>See the real clothes moving. Follow us: <b>@sherefu.fashion</b> and <b>@sherefu28</b>.</p>
+    </div>
+    <div class="vid-grid">
+      <a class="vid-card reveal" href="https://vt.tiktok.com/YSJmHvCHUq/" target="_blank" rel="noopener">
+        <span class="vid-word" aria-hidden="true">SHEREFU</span>
+        <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.15 1.15 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span>
+        <span class="vid-handle">TikTok · @sherefu.fashion</span>
+        <h3>Video 1</h3>
+        <p>See this look moving, in real life.</p>
+        <span class="vid-watch">▶ Watch video</span>
+      </a>
+      <a class="vid-card reveal" href="https://vt.tiktok.com/YSJHY6YxCN/" target="_blank" rel="noopener">
+        <span class="vid-word" aria-hidden="true">FASHION</span>
+        <span class="vid-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.15 1.15 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg></span>
+        <span class="vid-handle">TikTok · @sherefu.fashion</span>
+        <h3>Video 2</h3>
+        <p>See more Sherefu Fashion looks up close.</p>
+        <span class="vid-watch">▶ Watch video</span>
+      </a>
+    </div>
+    <div class="tiktok-contact reveal">
+      <a class="btn btn-gold" href="https://www.tiktok.com/@sherefu.fashion" target="_blank" rel="noopener">TikTok @sherefu.fashion ↗</a>
+      <a class="btn btn-ghost" href="https://www.tiktok.com/@sherefu28" target="_blank" rel="noopener">TikTok @sherefu28 ↗</a>
+      <a class="btn btn-ghost" href="https://t.me/milkiiuqub0988097281" target="_blank" rel="noopener">Message on Telegram ↗</a>
+      <span>Like a look? Message us. We reply fast.</span>
+    </div>
   </div>
 </section>
 
@@ -399,10 +464,10 @@ footer{background:var(--dark);color:var(--cream);padding:80px 0 40px;overflow:hi
   <div class="wrap">
     <div class="sec-head reveal">
       <div>
-        <div class="eyebrow">Enquire</div>
-        <h2>Start your<br><em>Sherefu look</em></h2>
+        <div class="eyebrow">Ask Us</div>
+        <h2>Ask about<br><em>a look</em></h2>
       </div>
-      <p>Save looks above, add your details, and copy a ready-to-send enquiry message.</p>
+      <p>1. Save the looks you love. 2. Write your name and size. 3. Copy the message and send it to us.</p>
     </div>
     <div class="enquiry-grid">
       <div>
@@ -423,11 +488,16 @@ footer{background:var(--dark);color:var(--cream);padding:80px 0 40px;overflow:hi
       </div>
       <div>
         <div class="msg-box">
-          <h3>Your enquiry message</h3>
+          <h3>Your message</h3>
           <pre id="msgPreview"></pre>
-          <button class="btn btn-gold" id="copyBtn" type="button" style="width:100%;justify-content:center">Copy enquiry message</button>
+          <button class="btn btn-gold" id="copyBtn" type="button" style="width:100%;justify-content:center">Copy my message</button>
+          <div class="cta-row" style="margin-top:14px">
+            <a class="btn btn-ghost" href="https://t.me/milkiiuqub0988097281" target="_blank" rel="noopener" style="flex:1;justify-content:center">Send on Telegram ↗</a>
+            <a class="btn btn-ghost" href="https://www.tiktok.com/@sherefu.fashion" target="_blank" rel="noopener" style="flex:1;justify-content:center">@sherefu.fashion ↗</a>
+            <a class="btn btn-ghost" href="https://www.tiktok.com/@sherefu28" target="_blank" rel="noopener" style="flex:1;justify-content:center">@sherefu28 ↗</a>
+          </div>
         </div>
-        <p class="copy-note">Copy it and paste it wherever you message Sherefu Fashion — WhatsApp, Instagram or TikTok.</p>
+        <p class="copy-note">Copy your message, then send it to us on Telegram or TikTok (<b>@sherefu.fashion</b> / <b>@sherefu28</b>).</p>
       </div>
     </div>
   </div>
@@ -438,7 +508,8 @@ footer{background:var(--dark);color:var(--cream);padding:80px 0 40px;overflow:hi
     <div class="foot-word">SHEREFU <em>Fashion</em></div>
     <div class="foot-row">
       <span>Wear the room. ✦</span>
-      <span><a href="#collection">Collection</a> &nbsp;·&nbsp; <a href="#finder">Style Finder</a> &nbsp;·&nbsp; <a href="#enquire">Enquire</a></span>
+      <span><a href="#collection">Looks</a> &nbsp;·&nbsp; <a href="#tiktok">TikTok</a> &nbsp;·&nbsp; <a href="#enquire">Ask Us</a></span>
+      <span><a href="https://www.tiktok.com/@sherefu.fashion" target="_blank" rel="noopener">TikTok @sherefu.fashion ↗</a> &nbsp;·&nbsp; <a href="https://www.tiktok.com/@sherefu28" target="_blank" rel="noopener">@sherefu28 ↗</a> &nbsp;·&nbsp; <a href="https://t.me/milkiiuqub0988097281" target="_blank" rel="noopener">Telegram ↗</a></span>
       <a href="#top">Back to top ↑</a>
     </div>
   </div>
@@ -499,8 +570,8 @@ function renderLooks(){
       +'<div class="look-body"><div class="look-cat">'+l.catLabel+'</div>'
       +'<h3>'+l.name+'</h3><p>'+l.blurb+'</p>'
       +'<div class="look-actions">'
-      +'<button class="mini'+(isSaved?" saved":"")+'" type="button" data-save="'+l.id+'">'+(isSaved?"♥ Saved":"♡ Save look")+'</button>'
-      +'<button class="mini solid" type="button" data-view="'+l.id+'">View look</button>'
+      +'<button class="mini'+(isSaved?" saved":"")+'" type="button" data-save="'+l.id+'">'+(isSaved?"♥ Saved":"♡ Save")+'</button>'
+      +'<button class="mini solid" type="button" data-view="'+l.id+'">See look</button>'
       +'</div></div></article>';
   }).join("");
 }
@@ -550,8 +621,8 @@ function openModal(id){
     +'<h3 id="modalTitle">'+l.name+'</h3><p>'+l.blurb+'</p>'
     +'<div class="tags">'+l.tags.map(function(t){return '<span class="tag">'+t+'</span>'}).join("")+'</div>'
     +'<div class="look-actions">'
-    +'<button class="mini'+(isSaved?" saved":"")+'" type="button" data-save="'+l.id+'" style="color:var(--cream);border-color:rgba(246,236,217,.4)">'+(isSaved?"♥ Saved":"♡ Save this look")+'</button>'
-    +'<button class="mini solid" type="button" id="modalEnquire" style="background:var(--gold2);border-color:var(--gold2);color:#17130d">Enquire</button>'
+    +'<button class="mini'+(isSaved?" saved":"")+'" type="button" data-save="'+l.id+'" style="color:var(--cream);border-color:rgba(246,236,217,.4)">'+(isSaved?"♥ Saved":"♡ Save")+'</button>'
+    +'<button class="mini solid" type="button" id="modalEnquire" style="background:var(--gold2);border-color:var(--gold2);color:#17130d">Ask us</button>'
     +'</div></div>';
   $("#modal").classList.add("open");
   document.body.style.overflow="hidden";
@@ -602,8 +673,8 @@ function renderResult(){
     +'<div class="result-body"><div class="look-cat">Your match ✦ '+l.catLabel+'</div>'
     +'<h3>'+l.name+'</h3><p>'+l.blurb+'</p>'
     +'<div class="look-actions">'
-    +'<button class="mini'+(isSaved?" saved":"")+'" type="button" data-save="'+l.id+'">'+(isSaved?"♥ Saved":"♡ Save this look")+'</button>'
-    +'<button class="mini solid" type="button" data-view="'+l.id+'">View look</button>'
+    +'<button class="mini'+(isSaved?" saved":"")+'" type="button" data-save="'+l.id+'">'+(isSaved?"♥ Saved":"♡ Save")+'</button>'
+    +'<button class="mini solid" type="button" data-view="'+l.id+'">See look</button>'
     +'</div></div>';
 }
 renderResult();
@@ -613,7 +684,7 @@ function renderEnquiry(){
   $("#savedCount").textContent=saved.size;
   var list=$("#savedList");
   if(saved.size===0){
-    list.innerHTML='<div class="empty">No looks saved yet.<br>Tap <b>♡ Save look</b> on any piece above and it will appear here.</div>';
+    list.innerHTML='<div class="empty">Nothing saved yet.<br>Tap <b>♡ Save</b> on a look above. It will show here.</div>';
   }else{
     list.innerHTML=[...saved].map(function(id){
       var l=LOOKS.find(function(x){return x.id===id});
@@ -647,7 +718,7 @@ renderEnquiry();
 
 $("#copyBtn").addEventListener("click",function(){
   var text=$("#msgPreview").textContent;
-  function done(){toast("✦ Enquiry copied — paste it wherever you message Sherefu Fashion")}
+  function done(){toast("✦ Copied! Now send it to us on Telegram or TikTok")}
   if(navigator.clipboard&&navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(done,function(){fallback()});
   }else fallback();
