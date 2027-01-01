@@ -102,7 +102,10 @@ label{font-weight:700;font-size:14px}.row{display:flex;justify-content:space-bet
 <button class="big" id="checkoutBtn">CHECK OUT / አዝዝ</button></aside>
 
 <div class="panel" id="productPanel"><button class="x" data-close>×</button><div class="pgrid">
-<div><img id="pImg" alt="" title="Tap to zoom"><div style="text-align:center;opacity:.6;font-size:12px">● ○ ○ · tap image to zoom / ለማጉላት ንካ</div></div><div><h2 id="pName"></h2><div class="price" id="pPrice"></div><p id="pDesc"></p>
+<div style="position:relative;overflow:hidden;border-radius:20px"><img id="pImg" alt="">
+<button class="arrow" id="gPrev" style="left:8px">‹</button><button class="arrow" id="gNext" style="right:8px">›</button>
+<div id="gDots" style="text-align:center;font-size:13px;letter-spacing:4px;color:#2b2118"></div>
+<div id="gLabel" style="text-align:center;opacity:.65;font-size:12px;letter-spacing:.14em"></div></div><div><h2 id="pName"></h2><div class="price" id="pPrice"></div><p id="pDesc"></p>
 <h4 style="margin-top:16px">Colour / ቀለም</h4><div class="sw" id="pColors"></div>
 <h4>Size</h4><div class="sw sizes" id="pSizes"></div>
 <div class="qty"><button id="qMinus">−</button><b id="qVal">1</b><button id="qPlus">+</button></div>
@@ -132,6 +135,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;justify-content:space-bet
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let products=JSON.parse(localStorage.getItem('sf_products_v2')||'null')||window.PRODUCTS;
 let cart=JSON.parse(localStorage.getItem('sf_cart')||'[]');
+let gView=0;const GALLERY=[{label:'FRONT / ፊት',scale:1,pos:'center'},{label:'DETAIL / ዝርዝር',scale:1.65,pos:'50% 22%'},{label:'FABRIC / ጨርቅ',scale:2.7,pos:'50% 55%'}];
 let lang=localStorage.getItem('sf_lang')||'am', center=0, cur=null, selColor='', selSize='M', qty=1, cat='All', query='';
 const fmt=n=>n.toLocaleString('en-US')+' ETB';
 const nameOf=p=>lang==='am'&&p.nameAm?p.nameAm:p.name;
@@ -173,16 +177,20 @@ function renderGrid(){const list=products.filter(p=>(cat==='All'||p.category===c
 $('#searchInput').oninput=e=>{query=e.target.value.toLowerCase();renderGrid()};
 $('#searchBtn').onclick=()=>{$('#shop').scrollIntoView({behavior:'smooth'});setTimeout(()=>$('#searchInput').focus(),500)};
 /* PRODUCT */
-function openProduct(p){cur=p;selColor=p.colors[0];selSize=p.sizes.includes('M')?'M':p.sizes[0];qty=1;
+function openProduct(p){cur=p;gView=0;selColor=p.colors[0];selSize=p.sizes.includes('M')?'M':p.sizes[0];qty=1;
  $('#pImg').src=p.img;$('#pName').textContent=nameOf(p);$('#pPrice').textContent=fmt(p.price);
  $('#pDesc').textContent=p.desc;$('#pDetails').textContent=p.desc;$('#pFabric').textContent=p.fabric;$('#qVal').textContent=qty;
- renderOpts();open('#productPanel');}
+ renderOpts();renderGallery();open('#productPanel');}
 function renderOpts(){
  $('#pColors').innerHTML=cur.colors.map(c=>`<button class="${c===selColor?'on':''}" data-c="${c}">${c}</button>`).join('');
  $('#pSizes').innerHTML=cur.sizes.map(s=>`<button class="${s===selSize?'on':''}" data-s="${s}">${s}</button>`).join('');
  $$('#pColors button').forEach(b=>b.onclick=()=>{selColor=b.dataset.c;renderOpts()});
  $$('#pSizes button').forEach(b=>b.onclick=()=>{selSize=b.dataset.s;renderOpts()});}
-$('#pImg').onclick=e=>e.target.classList.toggle('zoom');
+function renderGallery(){const v=GALLERY[gView],img=$('#pImg');img.style.transform=`scale(${v.scale})`;img.style.transformOrigin=v.pos;
+ $('#gDots').textContent=GALLERY.map((_,i)=>i===gView?'●':'○').join(' ');$('#gLabel').textContent=v.label;}
+$('#gNext').onclick=()=>{gView=(gView+1)%3;renderGallery()};
+$('#gPrev').onclick=()=>{gView=(gView+2)%3;renderGallery()};
+$('#pImg').onclick=()=>{gView=(gView+1)%3;renderGallery()};
 $('#qPlus').onclick=()=>{qty++;$('#qVal').textContent=qty};
 $('#qMinus').onclick=()=>{qty=Math.max(1,qty-1);$('#qVal').textContent=qty};
 $('#addBtn').onclick=()=>{const key=cur.id+'|'+selColor+'|'+selSize;const ex=cart.find(i=>i.key===key);
