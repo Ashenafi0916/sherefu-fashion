@@ -1,4 +1,4 @@
-<!doctype html><html lang="am"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="am"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Cache-Control" content="no-cache">
 <title>Sherefu Fashion</title><meta name="description" content="Sherefu Fashion — clothing store. Rail collection, order online.">
 <style>
 *{box-sizing:border-box;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -52,7 +52,8 @@ footer{background:#1c1712;color:#f5e9dc;padding:44px 20px;text-align:center;line
 .pgrid>div:last-child{background:rgba(255,248,236,.9);backdrop-filter:blur(10px);border:1px solid #ffffff90;border-radius:18px;padding:24px 26px;box-shadow:0 24px 60px #8a4a1a38;position:relative}.gwrap{grid-area:g;position:relative;overflow:hidden;height:min(46svh,430px)}
 @media(min-width:760px){.gwrap{height:min(74svh,660px)}}
 .pgrid img{height:100%;width:100%;object-fit:contain;background:transparent;padding:26px 10px 6px;transition:transform .45s,opacity .3s;filter:drop-shadow(0 22px 22px rgba(120,70,40,.3))}
-.pgrid img.model{object-fit:cover;padding:0;filter:none;-webkit-mask-image:radial-gradient(ellipse 92% 94% at 50% 46%,#000 72%,transparent 99%);mask-image:radial-gradient(ellipse 92% 94% at 50% 46%,#000 72%,transparent 99%)}
+.pgrid img.model{object-fit:contain;padding:0;filter:none;opacity:1;border-radius:18px}
+.gTabs{display:flex;gap:8px;justify-content:center;margin:10px 0 2px}.gTabs button{padding:11px 18px;border-radius:999px;background:#ffffffcc;border:1.5px solid #2b211855;font-weight:800;font-size:13px;color:#2b2118}.gTabs button.on{background:#171310;color:#fff;border-color:#171310}
 .pgrid img.fabric{object-fit:cover;padding:0;filter:none}
 #gHanger{position:absolute;left:50%;top:2%;width:min(190px,42%);transform:translateX(-50%);z-index:3;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(90,55,25,.35))}
 .crumb{font-size:9.5px;letter-spacing:.18em;opacity:.55;font-weight:700;text-transform:uppercase;margin-bottom:8px}
@@ -117,7 +118,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;justify-content:space-bet
 <div class="panel" id="productPanel"><div class="pgrid" style="grid-template-areas:'g' 'd' 'c'">
 <div class="gwrap" id="gWrap"><svg id="gHanger" viewBox="0 0 200 74" aria-hidden="true"><path d="M100 46 V25 C100 13 108 6 115 9 C122 12 122 21 115 24" fill="none" stroke="#6e7880" stroke-width="4" stroke-linecap="round"/><path d="M100 46 L64 67 M100 46 L136 67" fill="none" stroke="#d3a97c" stroke-width="8" stroke-linecap="round"/><path d="M64 67 H136" stroke="#c79c6d" stroke-width="5.5" stroke-linecap="round"/></svg><img id="pImg" alt="">
 <button class="arrow" id="gPrev" style="left:8px">‹</button><button class="arrow" id="gNext" style="right:8px">›</button></div>
-<div style="grid-area:d;text-align:center;margin-top:-6px"><span id="gDots" style="font-size:11px;letter-spacing:5px;color:#2b2118"></span>
+<div style="grid-area:d;text-align:center;margin-top:-6px"><div class="gTabs" id="gTabs"><button data-g="0">ፊት · Front</button><button data-g="1">Model · ሞዴል</button><button data-g="2">ጨርቅ · Fabric</button></div><span id="gDots" style="font-size:11px;letter-spacing:5px;color:#2b2118"></span>
 <div id="gLabel" style="opacity:.6;font-size:10px;letter-spacing:.2em;margin-top:2px"></div></div>
 <div style="grid-area:c"><button class="x" data-close style="position:absolute;top:14px;right:14px;float:none">×</button>
 <div class="crumb" id="pCrumb"></div><h2 id="pName"></h2>
@@ -149,7 +150,7 @@ label{font-weight:700;font-size:14px}.row{display:flex;justify-content:space-bet
 <a id="tgLink" target="_blank" rel="noopener"><button class="ghost">Telegram ላይ ላክ</button></a></div></div>
 
 <div class="toast" id="toast"></div>
-<script src="products.js"></script>
+<script src="products.js?v=model-tabs-20270101"></script>
 <script>
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let products=JSON.parse(localStorage.getItem('sf_products_v3')||'null')||window.PRODUCTS;
@@ -215,7 +216,8 @@ function renderOpts(){
  $('#pSizes').innerHTML=cur.sizes.map(s=>`<button class="${s===selSize?'on':''}" data-s="${s}">${s}</button>`).join('');
  $$('#pColors button').forEach(b=>b.onclick=()=>{selColor=b.dataset.c;renderOpts()});
  $$('#pSizes button').forEach(b=>b.onclick=()=>{selSize=b.dataset.s;renderOpts()});}
-function renderGallery(){const img=$('#pImg'),model=MODEL_IMG[cur.id];
+const MODEL_FALLBACK={'tee-white':'cream-knit','leather-jacket':'trench-coat','dress-floral':'cream-knit','shirt-linen':'navy-sweatshirt','jeans-slim':'navy-sweatshirt'};
+function renderGallery(){const img=$('#pImg'),model=MODEL_IMG[cur.id]||MODEL_IMG[MODEL_FALLBACK[cur.id]]||MODEL_IMG['burgundy-sweatshirt'];$$('#gTabs button').forEach(b=>b.classList.toggle('on',+b.dataset.g===gView));
  img.className='';img.style.transform='';img.style.transformOrigin='center';
  if(gView===0){img.src=cur.img;$('#gHanger').style.display='block'}
  else if(gView===1){$('#gHanger').style.display='none';
@@ -223,9 +225,9 @@ function renderGallery(){const img=$('#pImg'),model=MODEL_IMG[cur.id];
    else{img.src=cur.img;img.style.transform='scale(1.8)';img.style.transformOrigin='50% 20%'}}
  else{$('#gHanger').style.display='none';img.src=cur.img;img.className='fabric';img.style.transform='scale(2.6)';img.style.transformOrigin='50% 55%'}
  $('#gDots').textContent=GALLERY.map((_,i)=>i===gView?'●':'○').join(' ');
- $('#gLabel').textContent=(gView===1&&!model)?'DETAIL / ዝርዝር':GALLERY[gView].label;}
+ $('#gLabel').textContent=GALLERY[gView].label;}
 $('#gNext').onclick=()=>{gView=(gView+1)%3;renderGallery()};
-$('#gPrev').onclick=()=>{gView=(gView+2)%3;renderGallery()};
+$('#gPrev').onclick=()=>{gView=(gView+2)%3;renderGallery()};$$('#gTabs button').forEach(b=>b.onclick=()=>{gView=+b.dataset.g;renderGallery()});
 $('#pImg').onclick=()=>{gView=(gView+1)%3;renderGallery()};
 $('#fullDetailsBtn').onclick=()=>{const d=$('#dDetails');d.open=true;d.scrollIntoView({behavior:'smooth',block:'center'})};
 let gtx=null;const gw=$('#gWrap');
